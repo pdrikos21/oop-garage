@@ -1,5 +1,7 @@
 # OOP Garage — Object-Oriented Programming Lab
 
+**Live demo:** https://pdrikos21.github.io/oop-garage/
+
 - **Τι κάνει:** Οπτικοποιεί βήμα προς βήμα τις έννοιες του αντικειμενοστραφούς προγραμματισμού (κλάσεις, αντικείμενα, encapsulation, inheritance, polymorphism, abstraction, composition) εκτελώντας **πραγματικές JavaScript κλάσεις** οχημάτων, και δείχνει τον ίδιο σχεδιασμό σε **Java, C# και C++**. Διαθέσιμο στα **αγγλικά και στα ελληνικά**.
 - **Hooks:** `useState` (λειτουργία, μάθημα, playground, cursor, status, γλώσσες), `useEffect` (playback με `setTimeout` / `clearTimeout`, αποθήκευση γλώσσας, scroll), `useMemo` (εκτέλεση του script σε frames, μεταφράσεις), `useRef` (αναφορές σε DOM για scroll), `useContext` (η γλώσσα φτάνει σε όλα τα components).
 - **Εκτέλεση:** `npm install` και `npm run dev`. Χωρίς backend, χωρίς άλλες βιβλιοθήκες πέρα από React και Vite.

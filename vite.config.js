@@ -2,8 +2,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react()],
+  // GitHub Pages serves the site from https://pdrikos21.github.io/oop-garage/,
+  // so the production build must load its assets from that sub-folder.
+  // The dev server keeps "/" so "npm run dev" works exactly as before.
+  base: command === 'build' ? '/oop-garage/' : '/',
   build: {
     rolldownOptions: {
       output: {
@@ -13,4 +17,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));
