@@ -1,0 +1,262 @@
+[
+  {
+    "id": "classes",
+    "title": {"en": "Classes & objects", "el": "Κλάσεις και αντικείμενα"},
+    "summary": {
+      "en": "A class is a blueprint. An object is one thing built from it with new. Every object keeps its own data (fields), while the methods are written once in the class and shared by all its objects.",
+      "el": "Μια κλάση είναι ένα σχέδιο (blueprint). Ένα αντικείμενο είναι ένα πράγμα που φτιάχνεται από αυτό με new. Κάθε αντικείμενο κρατά τα δικά του δεδομένα (πεδία), ενώ οι μέθοδοι γράφονται μία φορά στην κλάση και μοιράζονται σε όλα τα αντικείμενά της."
+    },
+    "actions": [
+      {"do": "note", "say": {
+        "en": "Vehicle, Car, Motorcycle and Engine are classes: blueprints. The garage is still empty, because no object has been built yet.",
+        "el": "Τα Vehicle, Car, Motorcycle και Engine είναι κλάσεις: σχέδια. Το γκαράζ είναι ακόμη άδειο, γιατί δεν έχει φτιαχτεί κανένα αντικείμενο."
+      }},
+      {"do": "new", "class": "Engine", "as": "engine1", "args": [120], "say": {
+        "en": "First an engine, because every car needs one.",
+        "el": "Πρώτα ένας κινητήρας, γιατί κάθε αυτοκίνητο χρειάζεται έναν."
+      }},
+      {"do": "new", "class": "Car", "as": "car1", "args": ["Toyota", "red", "@engine1"], "say": {
+        "en": "new Car(...) builds an object from the Car blueprint. Watch the constructors run: Car first calls super(...) to build its Vehicle part.",
+        "el": "Το new Car(...) φτιάχνει ένα αντικείμενο από το σχέδιο Car. Δείτε τους constructors: η Car καλεί πρώτα super(...) για να φτιάξει το κομμάτι Vehicle."
+      }},
+      {"do": "new", "class": "Engine", "as": "engine2", "args": [90]},
+      {"do": "new", "class": "Car", "as": "car2", "args": ["Fiat", "royalblue", "@engine2"], "say": {
+        "en": "A second object from the same class: same blueprint, different values.",
+        "el": "Ένα δεύτερο αντικείμενο από την ίδια κλάση: ίδιο σχέδιο, διαφορετικές τιμές."
+      }},
+      {"do": "call", "target": "car1", "method": "describe", "say": {
+        "en": "Both cars understand the same methods...",
+        "el": "Και τα δύο αυτοκίνητα καταλαβαίνουν τις ίδιες μεθόδους..."
+      }},
+      {"do": "call", "target": "car2", "method": "describe", "say": {
+        "en": "...but each call works with the data of its own object. Inside the method, \"this\" is the object the method was called on.",
+        "el": "...αλλά κάθε κλήση δουλεύει με τα δεδομένα του δικού της αντικειμένου. Μέσα στη μέθοδο, το \"this\" είναι το αντικείμενο στο οποίο καλέστηκε."
+      }},
+      {"do": "static", "class": "Vehicle", "prop": "count", "say": {
+        "en": "A static field lives on the class itself, not on an object. Vehicle.count counts every vehicle ever built.",
+        "el": "Ένα static πεδίο ζει στην ίδια την κλάση, όχι σε ένα αντικείμενο. Το Vehicle.count μετρά κάθε όχημα που έχει φτιαχτεί."
+      }},
+      {"do": "instanceof", "target": "car1", "class": "Car", "say": {
+        "en": "instanceof asks: was this object built from that class (or from one of its subclasses)?",
+        "el": "Το instanceof ρωτά: φτιάχτηκε αυτό το αντικείμενο από αυτή την κλάση (ή από κάποια υποκλάση της);"
+      }},
+      {"do": "note", "say": {
+        "en": "Takeaway: one class, many objects. Fields belong to each object; methods are shared through the class.",
+        "el": "Συμπέρασμα: μία κλάση, πολλά αντικείμενα. Τα πεδία ανήκουν σε κάθε αντικείμενο· οι μέθοδοι μοιράζονται μέσω της κλάσης."
+      }}
+    ]
+  },
+  {
+    "id": "encapsulation",
+    "title": {"en": "Encapsulation", "el": "Ενθυλάκωση (Encapsulation)"},
+    "summary": {
+      "en": "An object hides its internal state and only lets the outside world change it through methods that check the input. In JavaScript a field that starts with # is truly private.",
+      "el": "Ένα αντικείμενο κρύβει την εσωτερική του κατάσταση και αφήνει τον έξω κόσμο να την αλλάξει μόνο μέσω μεθόδων που ελέγχουν την είσοδο. Στη JavaScript ένα πεδίο που ξεκινά με # είναι πραγματικά private."
+    },
+    "actions": [
+      {"do": "new", "class": "Motorcycle", "as": "moto1", "args": ["Ducati", "red"], "say": {
+        "en": "Every vehicle keeps its fuel in a private field, #fuel. Look for it in the object card.",
+        "el": "Κάθε όχημα κρατά το καύσιμο σε ένα private πεδίο, το #fuel. Βρείτε το στην κάρτα του αντικειμένου."
+      }},
+      {"do": "get", "target": "moto1", "prop": "fuel", "say": {
+        "en": "The public getter \"fuel\" lets anyone READ the fuel level.",
+        "el": "Ο public getter \"fuel\" επιτρέπει σε όλους να ΔΙΑΒΑΣΟΥΝ το καύσιμο."
+      }},
+      {"do": "set", "target": "moto1", "prop": "fuel", "value": 999, "expectError": true, "say": {
+        "en": "But nobody outside the class can WRITE it: fuel has only a getter, so the assignment fails.",
+        "el": "Κανείς όμως έξω από την κλάση δεν μπορεί να το ΓΡΑΨΕΙ: το fuel έχει μόνο getter, οπότε η ανάθεση αποτυγχάνει."
+      }},
+      {"do": "call", "target": "moto1", "method": "refuel", "args": [10], "say": {
+        "en": "The only way in is a method. refuel() decides what is allowed.",
+        "el": "Ο μόνος δρόμος είναι μια μέθοδος. Η refuel() αποφασίζει τι επιτρέπεται."
+      }},
+      {"do": "call", "target": "moto1", "method": "refuel", "args": [-5], "expectError": true, "say": {
+        "en": "Invalid input is rejected, so the object can never end up in a broken state.",
+        "el": "Η λάθος είσοδος απορρίπτεται, άρα το αντικείμενο δεν μπορεί ποτέ να βρεθεί σε χαλασμένη κατάσταση."
+      }},
+      {"do": "call", "target": "moto1", "method": "refuel", "args": [100], "say": {
+        "en": "refuel() also respects the tank size: a motorcycle tank holds only 15 liters.",
+        "el": "Η refuel() σέβεται και το μέγεθος του ρεζερβουάρ: μια μηχανή χωράει μόνο 15 λίτρα."
+      }},
+      {"do": "set", "target": "moto1", "prop": "color", "value": "black", "say": {
+        "en": "Public fields, like color, can be changed directly. That is a design choice of the class.",
+        "el": "Τα public πεδία, όπως το color, αλλάζουν απευθείας. Αυτό είναι επιλογή σχεδιασμού της κλάσης."
+      }},
+      {"do": "note", "say": {
+        "en": "Writing moto1.#fuel outside the class is a SyntaxError: the file would not even load. Private really means private.",
+        "el": "Το moto1.#fuel έξω από την κλάση είναι SyntaxError: το αρχείο δεν θα φόρτωνε καν. Το private είναι πραγματικά private."
+      }},
+      {"do": "note", "say": {
+        "en": "Takeaway: hide the state, expose behaviour. The class protects its own rules (fuel never negative, never above the tank size).",
+        "el": "Συμπέρασμα: κρύψε την κατάσταση, δείξε τη συμπεριφορά. Η κλάση προστατεύει τους δικούς της κανόνες (καύσιμο ποτέ αρνητικό, ποτέ πάνω από το ρεζερβουάρ)."
+      }}
+    ]
+  },
+  {
+    "id": "inheritance",
+    "title": {"en": "Inheritance", "el": "Κληρονομικότητα (Inheritance)"},
+    "summary": {
+      "en": "A subclass reuses everything its parent class has (extends) and can add or change behaviour. When you call a method, JavaScript looks for it in the object's class first, then in the parent, then in the grandparent.",
+      "el": "Μια υποκλάση ξαναχρησιμοποιεί ό,τι έχει η γονική της κλάση (extends) και μπορεί να προσθέσει ή να αλλάξει συμπεριφορά. Όταν καλείτε μια μέθοδο, η JavaScript την ψάχνει πρώτα στην κλάση του αντικειμένου, μετά στη γονική και μετά στη «γιαγιά»."
+    },
+    "actions": [
+      {"do": "new", "class": "Motorcycle", "as": "moto1", "args": ["Honda", "white"], "say": {
+        "en": "Motorcycle extends Vehicle: it gets all of Vehicle's methods for free.",
+        "el": "Η Motorcycle κάνει extends τη Vehicle: παίρνει όλες τις μεθόδους της Vehicle δωρεάν."
+      }},
+      {"do": "call", "target": "moto1", "method": "brake", "say": {
+        "en": "Motorcycle does not define brake(). Watch the lookup climb to the parent class in the diagram.",
+        "el": "Η Motorcycle δεν ορίζει brake(). Δείτε στο διάγραμμα την αναζήτηση να ανεβαίνει στη γονική κλάση."
+      }},
+      {"do": "call", "target": "moto1", "method": "honk", "say": {
+        "en": "Motorcycle defines its own honk(): it overrides the Vehicle version, so the lookup stops immediately.",
+        "el": "Η Motorcycle ορίζει δική της honk(): κάνει override την έκδοση της Vehicle, οπότε η αναζήτηση σταματά αμέσως."
+      }},
+      {"do": "new", "class": "Engine", "as": "engine1", "args": [500]},
+      {"do": "new", "class": "RaceCar", "as": "race1", "args": ["Ferrari", "crimson", "@engine1"], "say": {
+        "en": "RaceCar extends Car, which extends Vehicle. RaceCar has no constructor, so the default one passes everything to Car.",
+        "el": "Η RaceCar κάνει extends την Car, που κάνει extends τη Vehicle. Η RaceCar δεν έχει constructor, οπότε ο προεπιλεγμένος τα περνά όλα στην Car."
+      }},
+      {"do": "call", "target": "race1", "method": "brake", "say": {
+        "en": "Multi-level inheritance: the lookup walks RaceCar, then Car, then Vehicle.",
+        "el": "Κληρονομικότητα πολλών επιπέδων: η αναζήτηση περνά από RaceCar, μετά Car, μετά Vehicle."
+      }},
+      {"do": "call", "target": "race1", "method": "refuel", "args": [30], "say": {
+        "en": "Inside Vehicle.refuel, this.tankSize() still finds the RaceCar version: \"this\" is the race car.",
+        "el": "Μέσα στη Vehicle.refuel, το this.tankSize() βρίσκει ακόμη την έκδοση της RaceCar: το \"this\" είναι το αγωνιστικό."
+      }},
+      {"do": "call", "target": "race1", "method": "start"},
+      {"do": "call", "target": "race1", "method": "accelerate", "args": [60], "say": {
+        "en": "Car.accelerate checks the engine, then super.accelerate(...) reuses the Vehicle code instead of copying it.",
+        "el": "Η Car.accelerate ελέγχει τον κινητήρα και μετά το super.accelerate(...) ξαναχρησιμοποιεί τον κώδικα της Vehicle αντί να τον αντιγράψει."
+      }},
+      {"do": "instanceof", "target": "race1", "class": "Vehicle", "say": {
+        "en": "A RaceCar IS a Car and IS a Vehicle.",
+        "el": "Ένα RaceCar ΕΙΝΑΙ Car και ΕΙΝΑΙ Vehicle."
+      }},
+      {"do": "instanceof", "target": "moto1", "class": "Car", "say": {
+        "en": "But a Motorcycle is not a Car: they are siblings, not parent and child.",
+        "el": "Μια Motorcycle όμως δεν είναι Car: είναι αδέρφια, όχι γονιός και παιδί."
+      }},
+      {"do": "note", "say": {
+        "en": "Takeaway: inheritance means IS-A. Write common code once in the parent, specialise it in the children, and call the parent's version with super.",
+        "el": "Συμπέρασμα: κληρονομικότητα σημαίνει IS-A (ΕΙΝΑΙ). Γράψε τον κοινό κώδικα μία φορά στη γονική κλάση, εξειδίκευσέ τον στις υποκλάσεις και κάλεσε την έκδοση του γονιού με super."
+      }}
+    ]
+  },
+  {
+    "id": "polymorphism",
+    "title": {"en": "Polymorphism", "el": "Πολυμορφισμός (Polymorphism)"},
+    "summary": {
+      "en": "The same call can do different things depending on the object that receives it. The code that calls describe() does not need to know whether it holds a car, a motorcycle or a race car.",
+      "el": "Η ίδια κλήση μπορεί να κάνει διαφορετικά πράγματα ανάλογα με το αντικείμενο που τη δέχεται. Ο κώδικας που καλεί describe() δεν χρειάζεται να ξέρει αν κρατά αυτοκίνητο, μηχανή ή αγωνιστικό."
+    },
+    "actions": [
+      {"do": "new", "class": "Engine", "as": "engine1", "args": [120]},
+      {"do": "new", "class": "Car", "as": "car1", "args": ["Volvo", "silver", "@engine1"]},
+      {"do": "new", "class": "Motorcycle", "as": "moto1", "args": ["Yamaha", "royalblue"]},
+      {"do": "new", "class": "Engine", "as": "engine2", "args": [600]},
+      {"do": "new", "class": "RaceCar", "as": "race1", "args": ["McLaren", "orange", "@engine2"], "say": {
+        "en": "Three different kinds of vehicle in one garage.",
+        "el": "Τρία διαφορετικά είδη οχημάτων σε ένα γκαράζ."
+      }},
+      {"do": "each", "targets": ["car1", "moto1", "race1"], "method": "describe", "say": {
+        "en": "One loop, one call: vehicle.describe(). Each object answers with its own version.",
+        "el": "Ένας βρόχος, μία κλήση: vehicle.describe(). Κάθε αντικείμενο απαντά με τη δική του έκδοση."
+      }},
+      {"do": "each", "targets": ["car1", "moto1", "race1"], "method": "honk", "say": {
+        "en": "Car has no honk() of its own and uses Vehicle's; the others override it.",
+        "el": "Η Car δεν έχει δική της honk() και χρησιμοποιεί της Vehicle· οι άλλες την κάνουν override."
+      }},
+      {"do": "each", "targets": ["car1", "moto1", "race1"], "method": "maxSpeed", "say": {
+        "en": "maxSpeed() is abstract in Vehicle, so every concrete class must answer it in its own way.",
+        "el": "Η maxSpeed() είναι abstract στη Vehicle, οπότε κάθε συγκεκριμένη κλάση πρέπει να την υλοποιήσει με τον δικό της τρόπο."
+      }},
+      {"do": "call", "target": "car1", "method": "wheelie", "expectError": true, "say": {
+        "en": "Polymorphism only covers the shared interface: wheelie() exists only on Motorcycle.",
+        "el": "Ο πολυμορφισμός καλύπτει μόνο την κοινή διεπαφή: η wheelie() υπάρχει μόνο στη Motorcycle."
+      }},
+      {"do": "note", "say": {
+        "en": "Takeaway: program against the parent type (any Vehicle) and let each object decide how to behave. New vehicle types work without changing the loop.",
+        "el": "Συμπέρασμα: γράψε κώδικα για τον γονικό τύπο (οποιοδήποτε Vehicle) και άφησε κάθε αντικείμενο να αποφασίσει πώς θα συμπεριφερθεί. Νέα είδη οχημάτων δουλεύουν χωρίς να αλλάξει ο βρόχος."
+      }}
+    ]
+  },
+  {
+    "id": "abstraction",
+    "title": {"en": "Abstraction", "el": "Αφαίρεση (Abstraction)"},
+    "summary": {
+      "en": "An abstract class describes what every subclass can do without being a complete thing itself. It may declare abstract methods that each subclass must implement.",
+      "el": "Μια abstract κλάση περιγράφει τι μπορεί να κάνει κάθε υποκλάση χωρίς να είναι η ίδια κάτι ολοκληρωμένο. Μπορεί να δηλώνει abstract μεθόδους που κάθε υποκλάση πρέπει να υλοποιήσει."
+    },
+    "actions": [
+      {"do": "new", "class": "Vehicle", "as": "vehicle1", "args": ["Generic", "gray"], "expectError": true, "say": {
+        "en": "Vehicle is abstract: it describes what all vehicles have in common, but it is not a real vehicle.",
+        "el": "Η Vehicle είναι abstract: περιγράφει τι έχουν κοινό όλα τα οχήματα, αλλά δεν είναι πραγματικό όχημα."
+      }},
+      {"do": "note", "say": {
+        "en": "JavaScript has no \"abstract\" keyword. The Vehicle constructor checks new.target to forbid new Vehicle().",
+        "el": "Η JavaScript δεν έχει λέξη-κλειδί \"abstract\". Ο constructor της Vehicle ελέγχει το new.target για να απαγορεύσει το new Vehicle()."
+      }},
+      {"do": "new", "class": "Scooter", "as": "scooter1", "args": ["Vespa", "mediumaquamarine"], "say": {
+        "en": "Scooter extends Vehicle, but its author forgot to implement maxSpeed().",
+        "el": "Η Scooter κάνει extends τη Vehicle, αλλά ο προγραμματιστής της ξέχασε να υλοποιήσει τη maxSpeed()."
+      }},
+      {"do": "call", "target": "scooter1", "method": "refuel", "args": [5], "say": {
+        "en": "Everything that does not need maxSpeed() still works...",
+        "el": "Ό,τι δεν χρειάζεται τη maxSpeed() δουλεύει κανονικά..."
+      }},
+      {"do": "call", "target": "scooter1", "method": "accelerate", "args": [10], "expectError": true, "say": {
+        "en": "...but accelerate() calls this.maxSpeed(), and the abstract version in Vehicle throws.",
+        "el": "...αλλά η accelerate() καλεί this.maxSpeed(), και η abstract έκδοση της Vehicle πετάει εξαίρεση."
+      }},
+      {"do": "new", "class": "Motorcycle", "as": "moto1", "args": ["BMW", "black"], "say": {
+        "en": "A complete subclass implements every abstract method.",
+        "el": "Μια ολοκληρωμένη υποκλάση υλοποιεί κάθε abstract μέθοδο."
+      }},
+      {"do": "call", "target": "moto1", "method": "refuel", "args": [10]},
+      {"do": "call", "target": "moto1", "method": "accelerate", "args": [50]},
+      {"do": "note", "say": {
+        "en": "Takeaway: the abstract class defines the contract, the subclasses fill in the details. In Java or C# the compiler would refuse the incomplete Scooter; in JavaScript we find out at run time.",
+        "el": "Συμπέρασμα: η abstract κλάση ορίζει το συμβόλαιο και οι υποκλάσεις συμπληρώνουν τις λεπτομέρειες. Σε Java ή C# ο compiler θα απέρριπτε την ελλιπή Scooter· στη JavaScript το μαθαίνουμε την ώρα της εκτέλεσης."
+      }}
+    ]
+  },
+  {
+    "id": "composition",
+    "title": {"en": "Composition", "el": "Σύνθεση (Composition)"},
+    "summary": {
+      "en": "Objects can be built from other objects. A Car HAS an Engine: it keeps a reference to it and delegates work to it. Inheritance is IS-A, composition is HAS-A.",
+      "el": "Τα αντικείμενα μπορούν να φτιάχνονται από άλλα αντικείμενα. Ένα Car ΕΧΕΙ έναν Engine: κρατά μια αναφορά σε αυτόν και του αναθέτει δουλειά. Κληρονομικότητα είναι το IS-A, σύνθεση είναι το HAS-A."
+    },
+    "actions": [
+      {"do": "new", "class": "Engine", "as": "engine1", "args": [150], "say": {
+        "en": "An Engine is its own class. It is not a Vehicle and does not extend anything.",
+        "el": "Ο Engine είναι δική του κλάση. Δεν είναι Vehicle και δεν κάνει extends τίποτα."
+      }},
+      {"do": "new", "class": "Car", "as": "car1", "args": ["Kia", "seagreen", "@engine1"], "say": {
+        "en": "The car receives the engine and stores it in its private field #engine: the Car HAS an Engine.",
+        "el": "Το αυτοκίνητο παίρνει τον κινητήρα και τον κρατά στο private πεδίο #engine: το Car ΕΧΕΙ έναν Engine."
+      }},
+      {"do": "call", "target": "car1", "method": "refuel", "args": [20]},
+      {"do": "call", "target": "car1", "method": "accelerate", "args": [30], "expectError": true, "say": {
+        "en": "Car.accelerate asks the engine whether it is running. It is not.",
+        "el": "Η Car.accelerate ρωτά τον κινητήρα αν λειτουργεί. Δεν λειτουργεί."
+      }},
+      {"do": "call", "target": "car1", "method": "start", "say": {
+        "en": "Delegation: car1.start() simply forwards the work to its engine object.",
+        "el": "Ανάθεση (delegation): το car1.start() απλώς προωθεί τη δουλειά στο αντικείμενο του κινητήρα."
+      }},
+      {"do": "call", "target": "car1", "method": "accelerate", "args": [30]},
+      {"do": "call", "target": "engine1", "method": "stop", "say": {
+        "en": "The engine is a separate object. Stopping it directly changes what the car can do.",
+        "el": "Ο κινητήρας είναι ξεχωριστό αντικείμενο. Αν τον σβήσουμε απευθείας, αλλάζει τι μπορεί να κάνει το αυτοκίνητο."
+      }},
+      {"do": "call", "target": "car1", "method": "accelerate", "args": [10], "expectError": true},
+      {"do": "note", "say": {
+        "en": "Takeaway: prefer composition when one thing is a part of another. You can swap the part (another Engine) without changing the Car class.",
+        "el": "Συμπέρασμα: προτίμησε τη σύνθεση όταν κάτι είναι μέρος κάποιου άλλου. Μπορείς να αλλάξεις το εξάρτημα (άλλον Engine) χωρίς να αλλάξεις την κλάση Car."
+      }}
+    ]
+  }
+]
