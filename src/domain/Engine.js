@@ -1,4 +1,4 @@
-// An Engine is not a Vehicle: a Car simply HAS one (composition).
+// An Engine is not a Vehicle: a Car simply HAS one (HAS-A, drawn as UML aggregation).
 export class Engine {
   #running = false;
 

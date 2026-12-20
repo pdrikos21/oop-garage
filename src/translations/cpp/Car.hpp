@@ -2,7 +2,7 @@
 #include "Engine.hpp"
 #include "Vehicle.hpp"
 
-// A Car IS a Vehicle (public inheritance) and HAS an Engine (composition).
+// A Car IS a Vehicle (public inheritance) and HAS an Engine (aggregation: the engine is created outside and passed in).
 class Car : public Vehicle {
 public:
     int doors;

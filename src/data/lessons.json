@@ -224,10 +224,10 @@
   },
   {
     "id": "composition",
-    "title": {"en": "Composition", "el": "Σύνθεση (Composition)"},
+    "title": {"en": "Aggregation & Composition", "el": "Συνάθροιση & Σύνθεση"},
     "summary": {
-      "en": "Objects can be built from other objects. A Car HAS an Engine: it keeps a reference to it and delegates work to it. Inheritance is IS-A, composition is HAS-A.",
-      "el": "Τα αντικείμενα μπορούν να φτιάχνονται από άλλα αντικείμενα. Ένα Car ΕΧΕΙ έναν Engine: κρατά μια αναφορά σε αυτόν και του αναθέτει δουλειά. Κληρονομικότητα είναι το IS-A, σύνθεση είναι το HAS-A."
+      "en": "Objects can be built from other objects (object composition). A Car HAS an Engine: it keeps a reference to it and delegates work to it. Inheritance is IS-A, this is HAS-A. UML separates two kinds of HAS-A: aggregation (the part can live on its own) and composition (the whole owns the part and its lifetime).",
+      "el": "Τα αντικείμενα μπορούν να φτιάχνονται από άλλα αντικείμενα (object composition). Ένα Car ΕΧΕΙ έναν Engine: κρατά μια αναφορά σε αυτόν και του αναθέτει δουλειά. Κληρονομικότητα είναι το IS-A, αυτό είναι HAS-A. Το UML ξεχωρίζει δύο είδη HAS-A: συνάθροιση, aggregation (το μέρος μπορεί να ζει μόνο του), και σύνθεση, composition (το σύνολο κατέχει το μέρος και τη διάρκεια ζωής του)."
     },
     "actions": [
       {"do": "new", "class": "Engine", "as": "engine1", "args": [150], "say": {
@@ -254,8 +254,12 @@
       }},
       {"do": "call", "target": "car1", "method": "accelerate", "args": [10], "expectError": true},
       {"do": "note", "say": {
-        "en": "Takeaway: prefer composition when one thing is a part of another. You can swap the part (another Engine) without changing the Car class.",
-        "el": "Συμπέρασμα: προτίμησε τη σύνθεση όταν κάτι είναι μέρος κάποιου άλλου. Μπορείς να αλλάξεις το εξάρτημα (άλλον Engine) χωρίς να αλλάξεις την κλάση Car."
+        "en": "UML precision: engine1 was built outside the car and lives on its own (we just stopped it directly), so the diagram draws a HOLLOW diamond: aggregation. Strict composition (FILLED diamond) would mean the Car builds its own Engine inside its constructor and the engine ends with the car.",
+        "el": "Ακρίβεια UML: ο engine1 φτιάχτηκε έξω από το αυτοκίνητο και ζει μόνος του (μόλις τον σβήσαμε απευθείας), οπότε το διάγραμμα δείχνει ΑΔΕΙΟ ρόμβο: συνάθροιση (aggregation). Αυστηρή σύνθεση (ΓΕΜΑΤΟΣ ρόμβος) θα σήμαινε ότι το Car φτιάχνει τον δικό του Engine μέσα στον constructor και ο κινητήρας τελειώνει μαζί με το αυτοκίνητο."
+      }},
+      {"do": "note", "say": {
+        "en": "Takeaway: prefer HAS-A over IS-A when one thing is a part of another (favour composition over inheritance). Because the Engine is passed in, you can swap it for another one without changing the Car class.",
+        "el": "Συμπέρασμα: προτίμησε το HAS-A αντί για το IS-A όταν κάτι είναι μέρος κάποιου άλλου (favour composition over inheritance). Επειδή ο Engine δίνεται από έξω, μπορείς να τον αλλάξεις με άλλον χωρίς να αλλάξεις την κλάση Car."
       }}
     ]
   }

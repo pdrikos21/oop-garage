@@ -839,3 +839,10 @@ h2 {
 .tok-meta {
   color: #7dd3fc;
 }
+/* ===== UML aggregation ===== */
+/* Hollow diamond = aggregation (filled would mean composition). */
+.diamond {
+  fill: var(--panel);
+  stroke: var(--muted);
+  stroke-width: 1.3;
+}

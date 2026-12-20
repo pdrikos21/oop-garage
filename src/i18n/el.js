@@ -54,7 +54,7 @@ export default {
   'diagram.lookup': 'αναζήτηση μεθόδου',
   'diagram.found': 'βρέθηκε',
   'diagram.missing': 'δεν βρέθηκε',
-  'diagram.notation': '- private, + public, τρίγωνο = extends, ρόμβος = has (περιέχει)',
+  'diagram.notation': '- private, + public, τρίγωνο = extends, άδειος ρόμβος = has (συνάθροιση)',
 
   'code.title': 'Κώδικας',
   'code.follow': 'Ακολούθηση εκτέλεσης',

@@ -66,7 +66,9 @@ function InheritanceArrow({ child, parent }) {
   );
 }
 
-function CompositionEdge({ owner, part }) {
+// HAS-A edge drawn as UML aggregation: hollow diamond on the owner's side.
+// The Engine is created outside the Car and can live without it.
+function AggregationEdge({ owner, part }) {
   const y = owner.y + 24;
   const right = part.x + BOX_W;
   const left = owner.x;
@@ -96,7 +98,7 @@ export default function ClassDiagram({ frame, shownClass, onSelectClass }) {
         {BOXES.filter((b) => b.parent).map((b) => (
           <InheritanceArrow key={`inh-${b.name}`} child={b} parent={byName[b.parent]} />
         ))}
-        <CompositionEdge owner={byName.Car} part={byName.Engine} />
+        <AggregationEdge owner={byName.Car} part={byName.Engine} />
 
         {BOXES.map((box) => {
           const state = states[box.name] ?? 'idle';

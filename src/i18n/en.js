@@ -53,7 +53,7 @@ export default {
   'diagram.lookup': 'method lookup',
   'diagram.found': 'found',
   'diagram.missing': 'not found',
-  'diagram.notation': '- private, + public, triangle = extends, diamond = has',
+  'diagram.notation': '- private, + public, triangle = extends, hollow diamond = has (aggregation)',
 
   'code.title': 'Code',
   'code.follow': 'Follow execution',

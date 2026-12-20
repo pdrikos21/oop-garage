@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 
-// An Engine is not a Vehicle: a Car simply HAS one (composition).
+// An Engine is not a Vehicle: a Car simply HAS one (HAS-A, drawn as UML aggregation).
 class Engine {
 public:
     int horsepower;

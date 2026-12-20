@@ -1,6 +1,6 @@
 using System;
 
-// A Car IS a Vehicle (inheritance) and HAS an Engine (composition).
+// A Car IS a Vehicle (inheritance) and HAS an Engine (aggregation: the engine is created outside and passed in).
 public class Car : Vehicle
 {
     // Private reference to another object: the engine this car uses.
